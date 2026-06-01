@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#0b1d3a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Fruit Slash — 3D Multitouch Ninja</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+  <!-- Three.js via ES module CDN. Runs in the player's browser. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.161.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="score-wrap">
+        <div class="score-label">SCORE</div>
+        <div id="score" class="score">0</div>
+        <div id="best" class="best">BEST 0</div>
+      </div>
+      <div id="combo" class="combo"></div>
+      <div class="lives" id="lives"></div>
+    </div>
+  </div>
+
+  <!-- Start screen -->
+  <div id="start" class="overlay">
+    <div class="overlay-card">
+      <h1 class="title">FRUIT<span>SLASH</span></h1>
+      <p class="subtitle">Swipe to slice. Use as many fingers as you dare.</p>
+      <ul class="rules">
+        <li>🍉 Slash fruit for points &amp; combos</li>
+        <li>💣 Don't touch the bombs</li>
+        <li>❤️ Miss three fruits and it's over</li>
+      </ul>
+      <button id="play" class="btn">PLAY</button>
+      <div class="hint">Multitouch ready — drag with one or many fingers.</div>
+    </div>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="gameover" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 class="go-title">GAME OVER</h2>
+      <div class="final-score">
+        <div class="final-num" id="finalScore">0</div>
+        <div class="final-best" id="finalBest">BEST 0</div>
+      </div>
+      <button id="again" class="btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
