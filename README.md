@@ -21,10 +21,31 @@ fruit with glowing blade trails — using **as many fingers as you like** at onc
 - **Mobile-first** — fullscreen, gesture-locked, safe-area aware, retina-crisp
   blade rendering.
 
-## Run it
+## Deploy to Vercel
 
-It's a static site. Any web server works — you just need to serve over `http(s)`
-(ES module import maps don't work from `file://`):
+It's a **static site with no build step**, so deployment is instant:
+
+1. Push this repo to GitHub (already done on your branch).
+2. In Vercel → **Add New… → Project → Import** this repo.
+3. Framework Preset: **Other** · Build Command: *(leave empty)* · Output
+   Directory: *(leave empty / root)*.
+4. **Deploy** — that's it.
+
+The included `vercel.json` enables clean URLs and sane caching. Or from the CLI:
+
+```bash
+npm i -g vercel
+vercel        # preview
+vercel --prod # production
+```
+
+> Three.js is loaded from a CDN via an `importmap`, so the deployed page fetches
+> it from the visitor's browser — no bundling required.
+
+## Run it locally
+
+Any static server works — you just need `http(s)`, not `file://` (ES module
+import maps don't work from the filesystem):
 
 ```bash
 # Python
@@ -35,9 +56,6 @@ npx serve .
 ```
 
 Then open <http://localhost:8000> and tap **PLAY**.
-
-> Three.js is loaded from a CDN via an `importmap`, so the first load needs an
-> internet connection.
 
 ## How to play
 
